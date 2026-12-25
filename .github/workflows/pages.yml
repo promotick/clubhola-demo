@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Compilar (la app usa la MockAPI, no necesita backend)
         run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
+      - name: Enlaces de robots y sitemap con la dirección de este repositorio
+        run: sed -i "s#kevlopez-123.github.io#${{ github.repository_owner }}.github.io#g; s#/club-hola-angular/#/${{ github.event.repository.name }}/#g" dist/angular-app/browser/robots.txt dist/angular-app/browser/sitemap.xml
       - name: Rutas de la SPA (Pages sirve 404.html cuando la ruta no es un archivo)
         run: cp dist/angular-app/browser/index.html dist/angular-app/browser/404.html
       - uses: actions/upload-pages-artifact@v3
